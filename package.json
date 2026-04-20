@@ -1,0 +1,27 @@
+{
+  "name": "cadentra-guess-the-composer",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Foundation scaffold for a real-time multiplayer classical music guessing game.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=11.0.0"
+  },
+  "scripts": {
+    "build": "npm run build -w packages/contracts && npm run prisma:generate -w apps/api && npm run build -w apps/api",
+    "dev:api": "npm run build -w packages/contracts && npm run prisma:generate -w apps/api && npm run dev -w apps/api",
+    "test": "npm run build -w packages/contracts && npm run prisma:generate -w apps/api && npm run test -w apps/api",
+    "prisma:generate": "npm run prisma:generate -w apps/api",
+    "prisma:validate": "npm run prisma:validate -w apps/api"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.4"
+  }
+}
